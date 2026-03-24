@@ -1,0 +1,26 @@
+import Main from "./Components/Main"
+import Navbar from "./Components/Navbar"
+import Top_navbar from "./Components/Top_navbar"
+import { useState } from "react"
+
+const App = () => {
+  const [isOpen , setIsOpen] = useState(false)
+  return (
+    <div className="flex">
+      <Navbar isOpen={isOpen}/>
+      {isOpen && (
+    <div 
+      className="fixed inset-0 bg-black opacity-50 z-40 sm:hidden"
+      onClick={() => setIsOpen(false)}
+    />
+)}
+    <div className="flex flex-col flex-1">
+      <Top_navbar setIsOpen={setIsOpen} />
+      <Main/>
+      
+    </div>
+    </div>
+  )
+}
+
+export default App
